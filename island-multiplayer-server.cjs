@@ -1,6 +1,6 @@
 'use strict';
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto'),os=require('os');
-const rooms=new Map(),PORT=Number(process.env.ISLAND_PORT)||3000;
+const rooms=new Map(),PORT=Number(process.env.PORT || process.env.ISLAND_PORT)||3000;
 function send(res,status,data){res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data))}
 function body(req){return new Promise((resolve,reject)=>{let s='';req.on('data',c=>{s+=c;if(s.length>8192)req.destroy()});req.on('end',()=>{try{resolve(JSON.parse(s||'{}'))}catch(e){reject(e)}});req.on('error',reject)})}
 function name(s){return String(s||'Player').replace(/[^a-zA-Z0-9 _-]/g,'').trim().slice(0,16)||'Player'}
