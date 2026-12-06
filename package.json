@@ -1,0 +1,1 @@
+{"name":"island-drop-multiplayer-test","version":"1.0.0","private":true,"description":"Island Drop multiplayer test server","scripts":{"start":"node island-multiplayer-server.cjs"},"dependencies":{"ws":"^8.18.0"}}
